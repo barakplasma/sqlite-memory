@@ -173,6 +173,7 @@ LLAMA_OPTIONS := $(LLAMA) \
     -DLLAMA_BUILD_TESTS=OFF \
     -DLLAMA_BUILD_TOOLS=OFF \
     -DLLAMA_BUILD_SERVER=OFF \
+    -DLLAMA_BUILD_APP=OFF \
     -DGGML_RPC=OFF
 
 ifeq ($(OMIT_LOCAL_ENGINE),0)
@@ -183,7 +184,8 @@ ifeq ($(OMIT_LOCAL_ENGINE),0)
                   $(LLAMA_BUILD)/ggml/src/libggml.a \
                   $(LLAMA_BUILD)/ggml/src/libggml-base.a \
                   $(LLAMA_BUILD)/ggml/src/libggml-cpu.a \
-                  $(LLAMA_BUILD)/common/libcommon.a
+                  $(LLAMA_BUILD)/common/libllama-common.a \
+                  $(LLAMA_BUILD)/common/libllama-common-base.a
 
     ifeq ($(PLATFORM),macos)
         LLAMA_OPTIONS += -DGGML_NATIVE=OFF -DGGML_OPENMP=OFF -DCMAKE_OSX_DEPLOYMENT_TARGET=11.0
@@ -216,7 +218,8 @@ ifeq ($(OMIT_LOCAL_ENGINE),0)
                       $(GGML_PREFIX)/lib/ggml.a \
                       $(GGML_PREFIX)/lib/ggml-base.a \
                       $(GGML_PREFIX)/lib/ggml-cpu.a \
-                      $(LLAMA_BUILD)/common/libcommon.a
+                      $(LLAMA_BUILD)/common/libllama-common.a \
+                      $(LLAMA_BUILD)/common/libllama-common-base.a
     else ifeq ($(PLATFORM),android)
         ANDROID_OPTIONS := -DCMAKE_TOOLCHAIN_FILE=$(ANDROID_NDK)/build/cmake/android.toolchain.cmake \
             -DANDROID_ABI=$(ARCH) \
